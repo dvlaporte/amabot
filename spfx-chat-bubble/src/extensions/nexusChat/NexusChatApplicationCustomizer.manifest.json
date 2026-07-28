@@ -1,0 +1,28 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx/client-side-extension-manifest.schema.json",
+  "id": "a4b6c8d0-1e2f-3a4b-5c6d-7e8f9a0b1c2d",
+  "alias": "NexusChatApplicationCustomizer",
+  "componentType": "Extension",
+  "extensionType": "ApplicationCustomizer",
+  "version": "*",
+  "manifestVersion": 2,
+  "requiresCustomScript": false,
+  "safeWithCustomScriptDisabled": true,
+  "preconfiguredEntries": [
+    {
+      "groupId": "a4b6c8d0-1e2f-3a4b-5c6d-7e8f9a0b1c2d",
+      "group": {
+        "default": "AMA"
+      },
+      "title": {
+        "default": "AMA Bot Chat"
+      },
+      "description": {
+        "default": "Floating AMA Bot chat bubble for SharePoint pages"
+      },
+      "properties": {
+        "botAppUrl": ""
+      }
+    }
+  ]
+}

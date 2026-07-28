@@ -1,0 +1,51 @@
+{
+    "$schema": "https://developer.microsoft.com/en-us/json-schemas/teams/v1.16/MicrosoftTeams.schema.json",
+    "manifestVersion": "1.16",
+    "version": "1.0.0",
+    "id": "{{MICROSOFT_APP_ID}}",
+    "developer": {
+        "name": "AMA",
+        "websiteUrl": "https://{{SP_TENANT}}.sharepoint.com",
+        "privacyUrl": "https://{{SP_TENANT}}.sharepoint.com/SitePages/privacy.aspx",
+        "termsOfUseUrl": "https://{{SP_TENANT}}.sharepoint.com/SitePages/terms.aspx"
+    },
+    "name": {
+        "short": "AMA Bot",
+        "full": "AMA Bot - AI Assistant"
+    },
+    "description": {
+        "short": "AMA intranet AI assistant",
+        "full": "AMA Bot helps employees find people, submit IT tickets, look up policies, and navigate the intranet. Powered by Azure Bot Framework and Azure OpenAI."
+    },
+    "icons": {
+        "outline": "outline.png",
+        "color": "color.png"
+    },
+    "accentColor": "#2e7d32",
+    "bots": [
+        {
+            "botId": "{{MICROSOFT_APP_ID}}",
+            "scopes": ["personal", "team", "groupChat"],
+            "commandLists": [
+                {
+                    "scopes": ["personal"],
+                    "commands": [
+                        { "title": "help", "description": "Show all AMA Bot capabilities" },
+                        { "title": "find [name]", "description": "Search the employee directory" },
+                        { "title": "submit IT ticket", "description": "Create a help desk ticket" },
+                        { "title": "policies", "description": "Find a policy document" },
+                        { "title": "onboarding", "description": "New hire onboarding guide" },
+                        { "title": "benefits", "description": "HR benefits and compensation" }
+                    ]
+                }
+            ],
+            "supportsFiles": false,
+            "isNotificationOnly": false
+        }
+    ],
+    "permissions": ["identity", "messageTeamMembers"],
+    "validDomains": [
+        "*.sharepoint.com",
+        "*.azurewebsites.net"
+    ]
+}

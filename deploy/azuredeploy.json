@@ -1,0 +1,171 @@
+{
+    "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentTemplate.json#",
+    "contentVersion": "1.0.0.0",
+    "parameters": {
+        "botName": {
+            "type": "string",
+            "defaultValue": "ama-bot",
+            "metadata": { "description": "Name of the bot resource" }
+        },
+        "appServicePlanName": {
+            "type": "string",
+            "defaultValue": "ama-bot-plan",
+            "metadata": { "description": "Name of the App Service Plan" }
+        },
+        "appId": {
+            "type": "string",
+            "metadata": { "description": "Azure AD app registration client ID" }
+        },
+        "appSecret": {
+            "type": "securestring",
+            "metadata": { "description": "Azure AD app registration client secret" }
+        },
+        "tenantId": {
+            "type": "string",
+            "metadata": { "description": "Azure AD tenant ID" }
+        },
+        "cluEndpoint": {
+            "type": "string",
+            "metadata": { "description": "CLU endpoint URL" }
+        },
+        "cluApiKey": {
+            "type": "securestring",
+            "metadata": { "description": "CLU API key" }
+        },
+        "azureOpenAIEndpoint": {
+            "type": "string",
+            "defaultValue": "",
+            "metadata": { "description": "Azure OpenAI endpoint URL" }
+        },
+        "azureOpenAIKey": {
+            "type": "securestring",
+            "defaultValue": "",
+            "metadata": { "description": "Azure OpenAI API key" }
+        },
+        "azureOpenAIDeployment": {
+            "type": "string",
+            "defaultValue": "gpt-4o-mini",
+            "metadata": { "description": "Azure OpenAI model deployment name" }
+        },
+        "spHrUrl": {
+            "type": "string",
+            "metadata": { "description": "SharePoint HR site URL" }
+        },
+        "spItUrl": {
+            "type": "string",
+            "metadata": { "description": "SharePoint IT site URL" }
+        },
+        "location": {
+            "type": "string",
+            "defaultValue": "[resourceGroup().location]"
+        },
+        "sku": {
+            "type": "string",
+            "defaultValue": "F1",
+            "allowedValues": ["F1", "B1", "B2", "S1"],
+            "metadata": { "description": "App Service Plan SKU" }
+        }
+    },
+    "variables": {
+        "webAppName": "[concat(parameters('botName'), '-app')]",
+        "botServiceName": "[concat(parameters('botName'), '-service')]"
+    },
+    "resources": [
+        {
+            "type": "Microsoft.Web/serverfarms",
+            "apiVersion": "2022-09-01",
+            "name": "[parameters('appServicePlanName')]",
+            "location": "[parameters('location')]",
+            "sku": {
+                "name": "[parameters('sku')]"
+            },
+            "kind": "app",
+            "properties": {
+                "reserved": false
+            }
+        },
+        {
+            "type": "Microsoft.Web/sites",
+            "apiVersion": "2022-09-01",
+            "name": "[variables('webAppName')]",
+            "location": "[parameters('location')]",
+            "kind": "app",
+            "dependsOn": [
+                "[resourceId('Microsoft.Web/serverfarms', parameters('appServicePlanName'))]"
+            ],
+            "properties": {
+                "serverFarmId": "[resourceId('Microsoft.Web/serverfarms', parameters('appServicePlanName'))]",
+                "siteConfig": {
+                    "netFrameworkVersion": "v6.0",
+                    "appSettings": [
+                        { "name": "MICROSOFT_APP_ID", "value": "[parameters('appId')]" },
+                        { "name": "MICROSOFT_APP_PASSWORD", "value": "[parameters('appSecret')]" },
+                        { "name": "MICROSOFT_APP_TENANT_ID", "value": "[parameters('tenantId')]" },
+                        { "name": "CLU_ENDPOINT", "value": "[parameters('cluEndpoint')]" },
+                        { "name": "CLU_API_KEY", "value": "[parameters('cluApiKey')]" },
+                        { "name": "CLU_PROJECT_NAME", "value": "ama-bot-clu" },
+                        { "name": "CLU_DEPLOYMENT_NAME", "value": "production" },
+                        { "name": "AZURE_OPENAI_ENDPOINT", "value": "[parameters('azureOpenAIEndpoint')]" },
+                        { "name": "AZURE_OPENAI_API_KEY", "value": "[parameters('azureOpenAIKey')]" },
+                        { "name": "AZURE_OPENAI_DEPLOYMENT", "value": "[parameters('azureOpenAIDeployment')]" },
+                        { "name": "GRAPH_CLIENT_ID", "value": "[parameters('appId')]" },
+                        { "name": "GRAPH_CLIENT_SECRET", "value": "[parameters('appSecret')]" },
+                        { "name": "GRAPH_TENANT_ID", "value": "[parameters('tenantId')]" },
+                        { "name": "WEBSITE_NODE_DEFAULT_VERSION", "value": "~18" },
+                        { "name": "SP_HR_URL", "value": "[parameters('spHrUrl')]" },
+                        { "name": "SP_IT_URL", "value": "[parameters('spItUrl')]" }
+                    ],
+                    "webSocketsEnabled": true,
+                    "alwaysOn": false
+                },
+                "httpsOnly": true
+            }
+        },
+        {
+            "type": "Microsoft.BotService/botServices",
+            "apiVersion": "2022-09-15",
+            "name": "[variables('botServiceName')]",
+            "location": "global",
+            "kind": "azurebot",
+            "sku": {
+                "name": "S1"
+            },
+            "dependsOn": [
+                "[resourceId('Microsoft.Web/sites', variables('webAppName'))]"
+            ],
+            "properties": {
+                "displayName": "AMA Bot - AI Assistant",
+                "description": "AMA internal AI assistant",
+                "endpoint": "[concat('https://', variables('webAppName'), '.azurewebsites.net/api/messages')]",
+                "msaAppId": "[parameters('appId')]",
+                "msaAppTenantId": "[parameters('tenantId')]",
+                "msaAppType": "SingleTenant"
+            }
+        },
+        {
+            "type": "Microsoft.BotService/botServices/channels",
+            "apiVersion": "2022-09-15",
+            "name": "[concat(variables('botServiceName'), '/MsTeamsChannel')]",
+            "location": "global",
+            "dependsOn": [
+                "[resourceId('Microsoft.BotService/botServices', variables('botServiceName'))]"
+            ],
+            "properties": {
+                "channelName": "MsTeamsChannel",
+                "properties": {
+                    "isEnabled": true
+                }
+            }
+        }
+    ],
+    "outputs": {
+        "webAppUrl": {
+            "type": "string",
+            "value": "[concat('https://', variables('webAppName'), '.azurewebsites.net')]"
+        },
+        "botEndpoint": {
+            "type": "string",
+            "value": "[concat('https://', variables('webAppName'), '.azurewebsites.net/api/messages')]"
+        }
+    }
+}

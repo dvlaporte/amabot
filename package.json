@@ -1,0 +1,30 @@
+{
+  "name": "ama-bot",
+  "version": "1.0.0",
+  "description": "AMA Bot — AI Assistant (Bot Framework v4)",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "test": "jest --coverage"
+  },
+  "dependencies": {
+    "@azure/ai-language-conversations": "1.0.0-beta.2",
+    "@azure/core-auth": "^1.7.0",
+    "@azure/identity": "^4.0.0",
+    "@microsoft/microsoft-graph-client": "^3.0.7",
+    "adaptivecards": "^3.0.0",
+    "botbuilder": "^4.22.0",
+    "botbuilder-ai": "^4.22.0",
+    "botbuilder-dialogs": "^4.22.0",
+    "dotenv": "^16.3.1",
+    "restify": "^11.1.0"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "nodemon": "^3.0.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

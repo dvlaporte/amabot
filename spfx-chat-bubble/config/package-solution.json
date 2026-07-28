@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "ama-chat-bubble",
+    "id": "a7c4e3f8-2d19-4b6a-9e5f-8d1c3b7a0e42",
+    "version": "1.0.0.0",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "AMA",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.18.2"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "AMA Bot Chat Bubble for SharePoint"
+      },
+      "longDescription": {
+        "default": "A floating chat bubble that embeds the AMA Bot AI assistant on SharePoint pages via BotFramework WebChat."
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "AMA Bot Chat Application Customizer",
+        "description": "Adds a floating chat bubble to all SharePoint pages",
+        "id": "b8d5f1a2-3e47-4c9b-af60-7e2d9c5b1a83",
+        "version": "1.0.0.0"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/ama-chat-bubble.sppkg"
+  }
+}

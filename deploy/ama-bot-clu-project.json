@@ -1,0 +1,86 @@
+{
+    "projectFileVersion": "2022-10-01-preview",
+    "stringIndexType": "Utf16CodeUnit",
+    "metadata": {
+        "projectName": "ama-bot-clu",
+        "projectKind": "Conversation",
+        "description": "AMA Bot intent recognition for intranet assistant",
+        "language": "en-us",
+        "multilingual": false,
+        "settings": {
+            "confidenceThreshold": 0.6
+        }
+    },
+    "assets": {
+        "projectKind": "Conversation",
+        "intents": [
+            { "category": "Help" },
+            { "category": "FindEmployee" },
+            { "category": "SubmitITTicket" },
+            { "category": "FindPolicy" },
+            { "category": "Onboarding" },
+            { "category": "HRInfo" },
+            { "category": "None" }
+        ],
+        "entities": [
+            { "category": "PersonName", "compositionSetting": "requireExactOverlap" },
+            { "category": "PolicyType", "compositionSetting": "requireExactOverlap" },
+            { "category": "TicketCategory", "compositionSetting": "requireExactOverlap" }
+        ],
+        "utterances": [
+            { "text": "help", "intent": "Help", "language": "en-us" },
+            { "text": "what can you do", "intent": "Help", "language": "en-us" },
+            { "text": "menu", "intent": "Help", "language": "en-us" },
+            { "text": "show me the help menu", "intent": "Help", "language": "en-us" },
+            { "text": "what are your capabilities", "intent": "Help", "language": "en-us" },
+            { "text": "how do I use this bot", "intent": "Help", "language": "en-us" },
+
+            { "text": "find John Smith", "intent": "FindEmployee", "language": "en-us", "entities": [{ "category": "PersonName", "offset": 5, "length": 10 }] },
+            { "text": "who is Jane Doe", "intent": "FindEmployee", "language": "en-us", "entities": [{ "category": "PersonName", "offset": 7, "length": 8 }] },
+            { "text": "look up Mike Johnson", "intent": "FindEmployee", "language": "en-us", "entities": [{ "category": "PersonName", "offset": 8, "length": 12 }] },
+            { "text": "search for Sarah Williams", "intent": "FindEmployee", "language": "en-us", "entities": [{ "category": "PersonName", "offset": 11, "length": 14 }] },
+            { "text": "find someone in engineering", "intent": "FindEmployee", "language": "en-us" },
+            { "text": "employee directory", "intent": "FindEmployee", "language": "en-us" },
+            { "text": "who works in IT", "intent": "FindEmployee", "language": "en-us" },
+            { "text": "contact info for the manager", "intent": "FindEmployee", "language": "en-us" },
+
+            { "text": "submit an IT ticket", "intent": "SubmitITTicket", "language": "en-us" },
+            { "text": "I need IT help", "intent": "SubmitITTicket", "language": "en-us" },
+            { "text": "my VPN is not working", "intent": "SubmitITTicket", "language": "en-us" },
+            { "text": "open a help desk ticket", "intent": "SubmitITTicket", "language": "en-us" },
+            { "text": "tech support", "intent": "SubmitITTicket", "language": "en-us" },
+            { "text": "I can't access my email", "intent": "SubmitITTicket", "language": "en-us" },
+            { "text": "my computer is broken", "intent": "SubmitITTicket", "language": "en-us" },
+            { "text": "IT issue with network", "intent": "SubmitITTicket", "language": "en-us" },
+            { "text": "need a new laptop", "intent": "SubmitITTicket", "language": "en-us" },
+            { "text": "can't connect to wifi", "intent": "SubmitITTicket", "language": "en-us" },
+
+            { "text": "find the company policy", "intent": "FindPolicy", "language": "en-us" },
+            { "text": "where is the code of conduct", "intent": "FindPolicy", "language": "en-us" },
+            { "text": "security policies", "intent": "FindPolicy", "language": "en-us" },
+            { "text": "show me HR policies", "intent": "FindPolicy", "language": "en-us" },
+            { "text": "acceptable use policy", "intent": "FindPolicy", "language": "en-us" },
+            { "text": "data security policy", "intent": "FindPolicy", "language": "en-us" },
+            { "text": "remote work policy", "intent": "FindPolicy", "language": "en-us" },
+            { "text": "anti-harassment policy", "intent": "FindPolicy", "language": "en-us" },
+
+            { "text": "I'm a new hire", "intent": "Onboarding", "language": "en-us" },
+            { "text": "onboarding steps", "intent": "Onboarding", "language": "en-us" },
+            { "text": "how do I get started", "intent": "Onboarding", "language": "en-us" },
+            { "text": "new hire checklist", "intent": "Onboarding", "language": "en-us" },
+            { "text": "what do I need for my first day", "intent": "Onboarding", "language": "en-us" },
+            { "text": "how do I get a badge", "intent": "Onboarding", "language": "en-us" },
+            { "text": "orientation", "intent": "Onboarding", "language": "en-us" },
+
+            { "text": "what are my benefits", "intent": "HRInfo", "language": "en-us" },
+            { "text": "PTO policy", "intent": "HRInfo", "language": "en-us" },
+            { "text": "how many vacation days", "intent": "HRInfo", "language": "en-us" },
+            { "text": "payroll schedule", "intent": "HRInfo", "language": "en-us" },
+            { "text": "401k information", "intent": "HRInfo", "language": "en-us" },
+            { "text": "HR contact", "intent": "HRInfo", "language": "en-us" },
+            { "text": "compensation details", "intent": "HRInfo", "language": "en-us" },
+            { "text": "leave policy", "intent": "HRInfo", "language": "en-us" },
+            { "text": "who is the VP of HR", "intent": "HRInfo", "language": "en-us" }
+        ]
+    }
+}

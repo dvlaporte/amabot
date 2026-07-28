@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <title>AMA Bot Chat</title>
+  <script src="https://cdn.botframework.com/botframework-webchat/latest/webchat.js"></script>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body, #webchat { height: 100%; width: 100%; overflow: hidden; }
+    #webchat > * { height: 100%; width: 100%; }
+
+    [class*="webchat__bubble__content"] { overflow: hidden; word-wrap: break-word; overflow-wrap: break-word; }
+    [class*="webchat__bubble__content"] ul,
+    [class*="webchat__bubble__content"] ol { padding-left: 1.4em; margin: 4px 0; }
+    [class*="webchat__bubble__content"] li { word-wrap: break-word; overflow-wrap: break-word; }
+    [class*="webchat__bubble__content"] p { margin: 4px 0; }
+    [class*="markdown"] { overflow: hidden; word-wrap: break-word; max-width: 100%; }
+  </style>
+</head>
+<body>
+  <div id="webchat"></div>
+  <script>
+    (function () {
+      // Token is passed via postMessage from the parent (SPFx extension),
+      // never via URL query string to avoid leaking credentials in server logs/referrers.
+      var tokenReceived = false;
+
+      function initChat(token) {
+        if (tokenReceived) return;
+        tokenReceived = true;
+
+        window.WebChat.renderWebChat({
+          directLine: window.WebChat.createDirectLine({ token: token }),
+          styleOptions: {
+            rootHeight: '100%',
+            rootWidth: '100%',
+            backgroundColor: '#f9fafb',
+            hideUploadButton: true,
+            bubbleBackground: '#ffffff',
+            bubbleBorderColor: '#e5e7eb',
+            bubbleBorderRadius: 12,
+            bubbleFromUserBackground: '#2e7d32',
+            bubbleFromUserTextColor: '#ffffff',
+            bubbleFromUserBorderRadius: 12,
+            bubbleTextColor: '#1a1a1a',
+            sendBoxBackground: '#ffffff',
+            sendBoxTextColor: '#1a1a1a',
+            sendBoxBorderTop: 'solid 1px #e5e7eb',
+            sendBoxButtonColor: '#2e7d32',
+            sendBoxButtonColorOnHover: '#1b5e20',
+            sendBoxPlaceholderColor: '#9ca3af',
+            suggestedActionBackground: '#ffffff',
+            suggestedActionBorderColor: '#2e7d32',
+            suggestedActionTextColor: '#2e7d32',
+            suggestedActionBorderRadius: 8,
+            avatarSize: 28,
+            botAvatarInitials: 'AMA',
+            botAvatarBackgroundColor: '#2e7d32',
+            userAvatarInitials: 'You',
+            userAvatarBackgroundColor: '#5b2a83',
+            primaryFont: "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif",
+            timestampColor: '#9ca3af',
+            sendBoxHeight: 44
+          },
+          locale: 'en-US'
+        }, document.getElementById('webchat'));
+      }
+
+      window.addEventListener('message', function (event) {
+        if (event.data && event.data.type === 'ama-bot-token' && event.data.token) {
+          initChat(event.data.token);
+        }
+      });
+
+      document.getElementById('webchat').innerHTML =
+        '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#6b7280;font-size:14px;">Connecting...</div>';
+    })();
+  </script>
+</body>
+</html>

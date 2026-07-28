@@ -1,0 +1,34 @@
+{
+    "employees": {
+        "siteUrl": "${SP_HR_URL}",
+        "listName": "Employee Directory",
+        "fields": {
+            "firstName": "FirstName",
+            "lastName": "LastName",
+            "title": "JobTitle",
+            "department": "Department",
+            "email": "Email",
+            "phone": "Phone",
+            "location": "OfficeLocation"
+        }
+    },
+    "knowledgeBase": {
+        "siteUrl": "${SP_IT_URL}",
+        "listName": "Knowledge Base",
+        "fields": {
+            "title": "Title",
+            "summary": "Summary",
+            "category": "Category"
+        }
+    },
+    "accessControl": {
+        "siteUrl": "${SP_HR_URL}",
+        "listName": "Bot Authorized Users",
+        "fields": {
+            "email": "Email",
+            "displayName": "Title",
+            "role": "Role",
+            "active": "Active"
+        }
+    }
+}

@@ -1,0 +1,19 @@
+{
+  "@microsoft/generator-sharepoint": {
+    "plusBeta": false,
+    "isCreatingSolution": true,
+    "version": "1.18.2",
+    "libraryName": "ama-chat-bubble",
+    "libraryId": "a7c4e3f8-2d19-4b6a-9e5f-8d1c3b7a0e42",
+    "environment": "spo",
+    "packageManager": "npm",
+    "solutionName": "ama-chat-bubble",
+    "solutionShortDescription": "AMA Bot Chat Bubble for SharePoint",
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "componentType": "extension",
+    "extensionType": "ApplicationCustomizer",
+    "componentName": "NexusChat",
+    "componentDescription": "Floating AMA Bot chat bubble for SharePoint pages"
+  }
+}

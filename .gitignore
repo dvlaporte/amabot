@@ -1,0 +1,10 @@
+node_modules/
+.env
+*.pfx
+*.cer
+deploy/*.zip
+spfx-chat-bubble/node_modules/
+spfx-chat-bubble/dist/
+spfx-chat-bubble/lib/
+spfx-chat-bubble/sharepoint/
+spfx-chat-bubble/temp/

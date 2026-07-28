@@ -1,0 +1,29 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/spfx-serve.schema.json",
+  "port": 4321,
+  "https": true,
+  "serveConfigurations": {
+    "default": {
+      "pageUrl": "https://your-tenant.sharepoint.com/sites/your-site/SitePages/Home.aspx",
+      "customActions": {
+        "a4b6c8d0-1e2f-3a4b-5c6d-7e8f9a0b1c2d": {
+          "location": "ClientSideExtension.ApplicationCustomizer",
+          "properties": {
+            "botAppUrl": "https://your-bot.azurewebsites.net"
+          }
+        }
+      }
+    },
+    "amaChat": {
+      "pageUrl": "https://your-tenant.sharepoint.com/sites/your-site/SitePages/Home.aspx",
+      "customActions": {
+        "a4b6c8d0-1e2f-3a4b-5c6d-7e8f9a0b1c2d": {
+          "location": "ClientSideExtension.ApplicationCustomizer",
+          "properties": {
+            "botAppUrl": "https://your-bot.azurewebsites.net"
+          }
+        }
+      }
+    }
+  }
+}

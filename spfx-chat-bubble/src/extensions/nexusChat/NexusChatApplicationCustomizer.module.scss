@@ -1,0 +1,166 @@
+/* AMA Bot Chat Bubble Styles */
+
+$green: #2e7d32;
+$greenDark: #1b5e20;
+$accent: #4caf50;
+$accentLight: #81c784;
+$panelWidth: 400px;
+$panelHeight: 580px;
+$fabSize: 60px;
+
+.nexusChatContainer {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* Floating Action Button - Hexagon shape */
+.fab {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  width: $fabSize;
+  height: $fabSize;
+  background: linear-gradient(135deg, $green, $accent);
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 20px rgba(46, 125, 50, 0.45);
+  font-size: 26px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+
+  &:hover {
+    transform: scale(1.12);
+    box-shadow: 0 6px 28px rgba(46, 125, 50, 0.55);
+  }
+
+  &:active {
+    transform: scale(0.96);
+  }
+}
+
+.fabIcon {
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* Chat Panel */
+.panel {
+  position: fixed;
+  bottom: 96px;
+  right: 24px;
+  width: $panelWidth;
+  height: $panelHeight;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.22);
+  z-index: 10000;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+
+  /* Animation */
+  opacity: 0;
+  transform: translateY(20px) scale(0.95);
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.panelOpen {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+/* Panel Header */
+.panelHeader {
+  background: linear-gradient(135deg, $greenDark, $green);
+  color: #ffffff;
+  padding: 14px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.headerInfo {
+  display: flex;
+  flex-direction: column;
+}
+
+.headerTitle {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+.headerSubtitle {
+  font-size: 11px;
+  color: $accentLight;
+  margin-top: 2px;
+}
+
+.closeButton {
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-size: 22px;
+  cursor: pointer;
+  padding: 0 4px;
+  line-height: 1;
+  opacity: 0.8;
+  transition: opacity 0.2s ease;
+  outline: none;
+
+  &:hover {
+    opacity: 1;
+  }
+}
+
+/* WebChat Container (iframe) */
+.chatContainer {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+  min-height: 0;
+
+  iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: none;
+  }
+}
+
+.chatLoading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: $green;
+  font-size: 14px;
+}
+
+/* Pulse animation on FAB when panel is closed */
+@keyframes pulse {
+  0% {
+    box-shadow: 0 4px 20px rgba(46, 125, 50, 0.45);
+  }
+  50% {
+    box-shadow: 0 4px 20px rgba(76, 175, 80, 0.6);
+  }
+  100% {
+    box-shadow: 0 4px 20px rgba(46, 125, 50, 0.45);
+  }
+}
+
+.fabPulse {
+  animation: pulse 2.5s ease-in-out infinite;
+}
